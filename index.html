@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>С днем рождения, мама</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=Nunito:wght@400;700&display=swap">
+<style>
+/* одна открытка по центру, цвета тюльпанов */
+:root{--bg:#4a1030;--card:#fff6f8;--ink:#3b1427;--accent:#c22560;color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,sans-serif;font-size:18px;line-height:1.6;text-align:center}
+main{min-height:90vh;display:grid;place-items:center;padding:24px 16px}
+.card{background:var(--card);max-width:520px;width:100%;box-sizing:border-box;padding:40px 24px;border-radius:200px 200px 16px 16px}
+.flowers{font-size:44px;margin-top:20px}
+h1{font-family:Lora,serif;color:var(--accent);font-size:clamp(30px,8vw,44px);line-height:1.2;margin:12px 0}
+h2{font-family:Lora,serif;font-size:clamp(23px,6vw,30px);margin:0 0 20px}
+.sign{font-family:Lora,serif;font-style:italic;color:var(--accent);margin-top:28px}
+button{font:700 17px Nunito,sans-serif;background:var(--accent);color:var(--card);border:0;border-radius:99px;padding:14px 26px;cursor:pointer}
+#wish{margin-top:18px}
+.p{position:fixed;top:-40px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+<main><div class="card">
+<div class="flowers">🌷🌸🌷</div>
+<h1>С днем рождения!</h1>
+<h2>Аймгуль Шегебаева</h2>
+<p>Мамочка, спасибо тебе за твою заботу, тепло и терпение. Желаю тебе крепкого здоровья, счастья и много радостных дней. Пусть улыбка никогда не сходит с твоего лица. Я очень тебя люблю!</p>
+<p class="sign">От вашего любимого сына Мираса ❤️</p>
+<button id="b">Открыть сюрприз 🎁</button>
+<p id="wish" hidden>Ты самая лучшая мама на свете! 💐</p>
+</div></main>
+<script>
+document.getElementById('b').onclick=function(){
+ document.getElementById('wish').hidden=false;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<50;i++){const s=document.createElement('span');s.className='p';s.textContent=['❤️','🌸','🌷','✨'][i%4];
+ s.style.left=Math.random()*95+'vw';s.style.fontSize=16+Math.random()*20+'px';
+ s.style.animationDuration=3+Math.random()*3+'s';s.style.animationDelay=Math.random()+'s';
+ s.onanimationend=()=>s.remove();document.body.appendChild(s);}
+};
+</script>
